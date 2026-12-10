@@ -1,0 +1,57 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Nintendo U';
+    src: url('../assets/fonts/nintendou/nintendou.woff') format('woff');
+}
+
+body {
+    background: #4abfff;
+    color: white;
+    font-family: 'Nintendo U', sans-serif;
+}
+
+.logotype {
+    height: 40px;
+    width: auto;
+}
+
+nav {
+    padding: 25px 8%;
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+}
+
+.hero p {
+    color: #A1ADBD;
+    font-size: 18px;
+}
+
+.button {
+    background: #4ABFFF;
+    color: #080D16;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.yum {
+    background-color: #1f4e68;
+}

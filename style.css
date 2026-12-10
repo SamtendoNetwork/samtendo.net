@@ -153,3 +153,55 @@ nav a:hover {
     font-size: 16px;
     line-height: 1.4;
 }
+
+.faq {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.faq h2 {
+    font-size: 40px;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+    text-align: left;
+}
+
+.faq-item {
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    background: #1f4e68;
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.faq-item p {
+    margin-top: 12px;
+    color: #c5dce8;
+    line-height: 1.5;
+}
+
+.faq-item a,
+.faq-item a:visited {
+    color: #4abfff;
+}
+
+@media (max-width: 600px) {
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}

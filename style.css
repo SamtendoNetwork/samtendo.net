@@ -25,8 +25,29 @@ nav {
     padding: 25px 8%;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 8%;
+}
+
+nav a:first-of-type {
+    margin-left: auto;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #4abfff;
+}
+
 .hero {
-    min-height: 80vh;
+    min-height: auto;
+    padding: 60px 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -40,8 +61,34 @@ nav {
 }
 
 .hero p {
-    color: #A1ADBD;
-    font-size: 18px;
+    color: #ffffff;
+    font-size: 20px;
+    max-width: 740px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.ppl {
+    min-height: auto;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+
+.ppl h2 {
+    font-size: 50px;
+}
+
+.ppl p {
+    color: #ffffff;
+    font-size: 20px;
+    max-width: 740px;
+    margin: 0 auto;
+    line-height: 1.6;
 }
 
 .button {
@@ -54,4 +101,55 @@ nav {
 
 .yum {
     background-color: #1f4e68;
+}
+
+.bigsub {
+    color: #ffffff;
+}
+
+.nicepeopleg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 760px;
+    width: 100%;
+}
+
+.nicepeoplec {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    background: #1f4e68;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.nicepeoplec:hover {
+    transform: translateY(-4px);
+    background: #245c79;
+}
+
+.nicepeoplec span {
+    font-size: 24px;
+}
+
+.nicepeoplec img {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.nicepeoplec p {
+    max-width: none;
+    margin: 0;
+    color: #c5dce8;
+    font-size: 16px;
+    line-height: 1.4;
 }

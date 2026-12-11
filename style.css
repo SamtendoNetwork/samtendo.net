@@ -59,13 +59,26 @@ nav a:hover {
 
 .hero {
     min-height: auto;
-    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
-    text-align: center;
-    gap: 20px;
+    text-align: left;
+    gap: clamp(24px, 6vw, 80px);
+}
+
+.hero-image {
+    width: min(42vw, 420px);
+    height: auto;
+    flex: 0 1 420px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
 }
 
 .hero h1 {
@@ -213,6 +226,17 @@ nav a:hover {
 }
 
 @media (max-width: 600px) {
+    .hero {
+        flex-direction: column;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: min(75vw, 360px);
+        flex: none;
+    }
+
     .faq-grid {
         grid-template-columns: 1fr;
     }

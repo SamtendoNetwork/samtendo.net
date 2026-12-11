@@ -129,6 +129,15 @@ nav a:hover {
     text-decoration: none;
 }
 
+.mbutton {
+    display: inline-block;
+    background: #1f4e68;
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
 .yum {
     background-color: #1f4e68;
 }
@@ -184,6 +193,36 @@ nav a:hover {
     line-height: 1.4;
 }
 
+.credits-page {
+    min-height: calc(100vh - 90px);
+    padding: 48px 40px 80px;
+}
+
+.credits-page h1 {
+    margin-bottom: 48px;
+    font-size: clamp(48px, 8vw, 88px);
+    text-align: center;
+}
+
+.credits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.credits-grid .nicepeoplec {
+    min-height: 260px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.credits-grid .nicepeoplec img {
+    width: 88px;
+    height: 88px;
+}
+
 .faq {
     display: flex;
     flex-direction: column;
@@ -235,6 +274,10 @@ nav a:hover {
         flex-direction: column;
         padding: 40px 20px;
         text-align: center;
+    }
+
+    .credits-page {
+        padding: 40px 20px 60px;
     }
 
     .hero-image {

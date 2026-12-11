@@ -16,6 +16,18 @@ body {
     font-family: 'Nintendo U', sans-serif;
 }
 
+html {
+    scrollbar-color: #ffffff #1f4e68;
+}
+
+::-webkit-scrollbar-track {
+    background: #4abfff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1f4e68;
+}
+
 .logotype {
     height: 40px;
     width: auto;

@@ -108,6 +108,10 @@ nav a:hover {
     font-size: 50px;
 }
 
+.ppl h3 {
+    font-size: 40px;
+}
+
 .ppl p {
     color: #ffffff;
     font-size: 20px;
@@ -117,6 +121,7 @@ nav a:hover {
 }
 
 .button {
+    display: inline-block;
     background: #4ABFFF;
     color: #080D16;
     padding: 12px 25px;
@@ -155,7 +160,7 @@ nav a:hover {
     transition: transform 160ms ease, background-color 160ms ease;
 }
 
-.nicepeoplec:hover {
+.nicepeoplec[href]:hover {
     transform: translateY(-4px);
     background: #245c79;
 }

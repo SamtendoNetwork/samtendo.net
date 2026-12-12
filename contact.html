@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Samtendo Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="/assets/images/NewSamtendoCircle.png">
+</head>
+<body>
+    <header>
+        <div class="yum"> 
+            <nav>
+                <a class="logotype-link" href="/"><img src="/assets/images/samten.png" alt="Samtendo" class="logotype"></a>
+                <a href="/">Home</a>
+                <a href="https://guide.samtendo.net" target="_blank">Guide</a>
+                <a href="credits">Credits</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+       
+    </header>
+
+    <main>
+        <section class="contact-page">
+            <h1>Get in touch</h1>
+            <form class="contact-quiz" id="contact-quiz">
+                <fieldset class="quiz-step" id="help-step">
+                    <legend>Do you need help with the Network itself?</legend>
+                    <div class="quiz-options">
+                        <button class="quiz-choice" type="button" data-next="appeal-step">Yes</button>
+                        <button class="quiz-choice" type="button" data-next="contact-type-step">No</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="quiz-step" id="appeal-step" hidden>
+                    <legend>Are you trying to appeal a ban? (X02-28XX errors)</legend>
+                    <div class="quiz-options">
+                        <button class="quiz-choice" type="button" data-result="appeal">Yes</button>
+                        <button class="quiz-choice" type="button" data-next="guide-step">No</button>
+                    </div>
+                    <button class="quiz-back" type="button" data-back="help-step">Back</button>
+                </fieldset>
+
+                <fieldset class="quiz-step" id="guide-step" hidden>
+                    <legend>Have you scanned the guide for any points that would fix your issue?</legend>
+                    <div class="quiz-options">
+                        <button class="quiz-choice" type="button" data-result="guide">No</button>
+                        <button class="quiz-choice" type="button" data-next="community-step">Yes</button>
+                    </div>
+                    <button class="quiz-back" type="button" data-back="appeal-step">Back</button>
+                </fieldset>
+
+                <fieldset class="quiz-step" id="community-step" hidden>
+                    <legend>Have you asked in the Discord server or forum?</legend>
+                    <div class="quiz-options">
+                        <button class="quiz-choice" type="button" data-result="community">No</button>
+                        <button class="quiz-choice" type="button" data-result="ticket">Yes</button>
+                    </div>
+                    <button class="quiz-back" type="button" data-back="guide-step">Back</button>
+                </fieldset>
+
+                <fieldset class="quiz-step" id="contact-type-step" hidden>
+                    <legend>What kind of contact do you need?</legend>
+                    <div class="quiz-options">
+                        <button class="quiz-choice" type="button" data-result="legal">Legal</button>
+                        <button class="quiz-choice" type="button" data-result="privacy">Privacy</button>
+                        <button class="quiz-choice" type="button" data-result="other">Other</button>
+                    </div>
+                    <button class="quiz-back" type="button" data-back="help-step">Back</button>
+                </fieldset>
+
+                <section class="quiz-result" id="quiz-result" aria-live="polite" hidden>
+                    <h2 id="result-title" tabindex="-1"></h2>
+                    <p id="result-message"></p>
+                    <div class="result-links" id="result-links"></div>
+                    <button class="quiz-back" type="button" data-reset>Start over</button>
+                </section>
+            </form>
+        </section>
+    </main>
+    <script>
+        const quiz = document.getElementById("contact-quiz");
+        const steps = quiz.querySelectorAll(".quiz-step");
+        const result = document.getElementById("quiz-result");
+        const resultTitle = document.getElementById("result-title");
+        const resultMessage = document.getElementById("result-message");
+        const resultLinks = document.getElementById("result-links");
+        const destinations = {
+            guide: {
+                title: "Start with the guide",
+                links: [{ label: "Read the guide", href: "https://guide.samtendo.net" }]
+            },
+            community: {
+                title: "Ask the community",
+                links: [
+                    { label: "Visit the forum", href: "https://forum.samtendo.net" },
+                    { label: "Join the Discord server", href: "https://discord.gg/samtendo" }
+                ]
+            },
+            appeal: {
+                title: "Appeal a ban",
+                links: [
+                    { label: "Appeal on the forum", href: "https://forum.samtendo.net" },
+                    { label: "Join the Discord server", href: "https://discord.gg/samtendo" }
+                ]
+            },
+            ticket: {
+                title: "Open a support ticket",
+                message: "Please open a ticket in our Discord server.",
+                links: [{ label: "Open Discord", href: "https://discord.gg/samtendo" }]
+            },
+            legal: {
+                title: "Legal contact",
+                links: [{ email: "bGVnYWxAc2FtdGVuZG8ubmV0" }]
+            },
+            privacy: {
+                title: "Privacy contact",
+                links: [{ email: "cHJpdmFjeUBzYW10ZW5kby5uZXQ=" }]
+            },
+            other: {
+                title: "Other questions",
+                links: [{ email: "aGVscEBzYW10ZW5kby5uZXQ=" }]
+            }
+        };
+
+        function showStep(stepId) {
+            steps.forEach(function (step) {
+                step.hidden = step.id !== stepId;
+            });
+            result.hidden = true;
+            document.getElementById(stepId).querySelector("button").focus();
+        }
+
+        function showResult(resultId) {
+            const destination = destinations[resultId];
+            steps.forEach(function (step) {
+                step.hidden = true;
+            });
+            resultTitle.textContent = destination.title;
+            resultMessage.textContent = destination.message;
+            resultLinks.replaceChildren();
+
+            destination.links.forEach(function (link) {
+                const anchor = document.createElement("a");
+                anchor.className = "button";
+                if (link.email) {
+                    const email = atob(link.email);
+                    anchor.href = "mailto:" + email;
+                    anchor.textContent = email;
+                } else {
+                    anchor.href = link.href;
+                    anchor.textContent = link.label;
+                    if (link.href.startsWith("https://")) {
+                        anchor.target = "_blank";
+                        anchor.rel = "noopener noreferrer";
+                    }
+                }
+                resultLinks.appendChild(anchor);
+            });
+
+            result.hidden = false;
+            resultTitle.focus();
+        }
+
+        quiz.addEventListener("click", function (event) {
+            const button = event.target.closest("button");
+            if (!button) {
+                return;
+            }
+
+            if (button.dataset.next) {
+                showStep(button.dataset.next);
+            } else if (button.dataset.back) {
+                showStep(button.dataset.back);
+            } else if (button.dataset.result) {
+                showResult(button.dataset.result);
+            } else if (button.hasAttribute("data-reset")) {
+                showStep("help-step");
+            }
+        });
+    </script>
+</body>
+</html>

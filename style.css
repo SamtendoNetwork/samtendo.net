@@ -44,8 +44,8 @@ nav {
     padding: 25px 8%;
 }
 
-.logotype-link + a {
-    margin-left: auto;
+.logotype-link {
+    margin-right: auto;
 }
 
 nav a {
@@ -221,6 +221,85 @@ nav a:hover {
 .credits-grid .nicepeoplec img {
     width: 88px;
     height: 88px;
+}
+
+.contact-page {
+    min-height: calc(100vh - 90px);
+    padding: 48px 20px 80px;
+    text-align: center;
+}
+
+.contact-page h1 {
+    margin-bottom: 12px;
+    font-size: clamp(42px, 7vw, 72px);
+}
+
+.contact-intro {
+    margin-bottom: 32px;
+}
+
+.contact-quiz {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    background: #1f4e68;
+}
+
+.quiz-step {
+    min-width: 0;
+    border: 0;
+}
+
+.quiz-step[hidden],
+.quiz-result[hidden] {
+    display: none;
+}
+
+.quiz-step legend {
+    width: 100%;
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+.quiz-options,
+.result-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.quiz-choice,
+.quiz-back {
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.quiz-choice:hover,
+.quiz-choice:focus-visible,
+.quiz-back:hover,
+.quiz-back:focus-visible {
+    background: #245c79;
+}
+
+.quiz-back {
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.quiz-result h2 {
+    margin-bottom: 12px;
+}
+
+.quiz-result p {
+    margin-bottom: 24px;
 }
 
 .faq {

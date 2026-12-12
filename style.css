@@ -44,7 +44,7 @@ nav {
     padding: 25px 8%;
 }
 
-nav a:first-of-type {
+.logotype-link + a {
     margin-left: auto;
 }
 

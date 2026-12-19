@@ -7,7 +7,7 @@
 
 @font-face {
     font-family: 'Nintendo U';
-    src: url('../assets/fonts/nintendou/nintendou.woff') format('woff');
+    src: url('./assets/fonts/nintendou/nintendou.woff') format('woff');
 }
 
 body {
@@ -349,6 +349,17 @@ nav a:hover {
 }
 
 @media (max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 12px;
+        padding: 18px 20px;
+    }
+
+    .logotype-link {
+        margin-right: 0;
+    }
+
     .hero {
         flex-direction: column;
         padding: 40px 20px;
@@ -367,4 +378,35 @@ nav a:hover {
     .faq-grid {
         grid-template-columns: 1fr;
     }
+}
+
+a.donate {
+    display: inline-grid;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: #4abfff;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+a.donate svg {
+    height: 18px;
+    width: 18px;
+}
+
+a.donate:hover,
+a.donate:focus-visible {
+    background: #245c79;
+    color: #ffffff;
+    transform: translateY(-1px);
 }

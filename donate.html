@@ -12,14 +12,19 @@
         <div class="yum">
             <nav>
                 <a class="logotype-link" href="/"><img src="/assets/images/samten.png" alt="Samtendo" class="logotype"></a>
-                <a href="/">Home</a>
-                <a href="https://guide.samtendo.net" target="_blank">Guide</a>
-                <a href="credits">Credits</a>
-                <a href="/contact">Contact</a>
-                <a href="/donate" class="donate">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                    <span>Donate</span>
-                </a>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-menu-links" id="primary-navigation">
+                    <a href="/">Home</a>
+                    <a href="https://guide.samtendo.net" target="_blank">Guide</a>
+                    <a href="credits">Credits</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/donate" class="donate">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <span>Donate</span>
+                    </a>
+                </div>
             </nav>
         </div>
     </header>
@@ -28,4 +33,5 @@
     <stripe-pricing-table pricing-table-id="prctbl_1Ts0p7I5bvOJ1qX9QLkyydQ5"
     publishable-key="pk_live_51ToTaxI5bvOJ1qX9fvcaFFRcgT7sdIzBU1ceYj2N7ieRJH2U118LGx3IahYSIXwQZF4N1WW5DsfFGTbYLkP3yDEM00gLWB18il">
     </stripe-pricing-table>
+    <script src="/assets/js/nav.js"></script>
 </body>

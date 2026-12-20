@@ -156,6 +156,11 @@ nav a:hover {
     background-color: #1f4e68;
 }
 
+.donation-content {
+    padding-top: 24px;
+    background-color: #ffffff;
+}
+
 .bigsub {
     color: #ffffff;
 }

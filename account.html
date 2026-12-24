@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to manage your Samtendo Network account.">
+    <title>Account | Samtendo Network</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" href="/assets/images/NewSamtendoCircle.png">
+</head>
+<body>
+    <header>
+        <div class="yum">
+            <nav>
+                <a class="logotype-link" href="/"><img src="/assets/images/samten.png" alt="Samtendo" class="logotype"></a>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-menu-links" id="primary-navigation">
+                    <a href="/">Home</a>
+                    <a href="https://guide.samtendo.net" target="_blank" rel="noopener noreferrer">Guide</a>
+                    <a href="/credits">Credits</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/account" class="account-nav-button" aria-current="page">Manage SNID</a>
+                    <a href="/donate" class="donate">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <span>Donate</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="account-page">
+        <section class="account-panel" id="login-view" aria-labelledby="account-heading" hidden>
+            <h1 id="account-heading">Login</h1>
+            <p>Enter your details below.</p>
+            <form id="login-form">
+                <label for="login-username">Samtendo Network ID</label>
+                <input id="login-username" name="username" autocomplete="username" required>
+                <label for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="account-button" type="submit">Sign in</button>
+            </form>
+            <p><a href="/account.html?forgot=1">Forgot your password?</a></p>
+            <p class="account-notice" id="login-message" role="status" hidden></p>
+        </section>
+
+        <section class="account-panel" id="forgot-view" aria-labelledby="forgot-heading" hidden>
+            <h1 id="forgot-heading">Reset your password</h1>
+            <p>Enter your SNID or the email address on the account.</p>
+            <form id="forgot-form">
+                <label for="forgot-input">SNID or email</label>
+                <input id="forgot-input" name="input" autocomplete="username" required>
+
+                <div class="h-captcha" data-sitekey="1b668bda-191a-4e8c-b81a-334239e8dd20"></div>
+
+                <button class="account-button" type="submit">Send instructions</button>
+            </form>
+            <p class="account-notice" id="forgot-message" role="status" hidden></p>
+            <p><a href="/account.html">Back to sign in</a></p>
+        </section>
+
+        <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+        <section class="account-panel" id="reset-view" aria-labelledby="reset-heading" hidden>
+            <h1 id="reset-heading">Choose a new password</h1>
+            <form id="reset-form">
+                <label for="reset-password">New password</label>
+                <input id="reset-password" name="password" type="password" minlength="6" maxlength="16" autocomplete="new-password" required>
+                <label for="reset-confirm">Confirm new password</label>
+                <input id="reset-confirm" name="password_confirm" type="password" minlength="6" maxlength="16" autocomplete="new-password" required>
+                <button class="account-button" type="submit">Reset password</button>
+            </form>
+            <p class="account-notice" id="reset-message" role="status" hidden></p>
+        </section>
+
+        <section class="account-dashboard" id="account-view" aria-labelledby="dashboard-heading" hidden>
+            <div class="account-heading">
+                
+            </div>
+            <div class="account-grid">
+                <section class="account-card account-identity" aria-labelledby="mii-name">
+                    <img id="mii-image" src="/assets/images/Sameow.png" alt="Mii avatar">
+                    <!-- Takes a second to load, so add samow while it loads :3 -->
+                    <div class="account-identity-details">
+                        <h2 class="account-name" id="mii-name"></h2>
+                        <p class="account-username">SNID: <span id="account-username"></span></p>
+                        <p class="account-tier" id="account-tier"></p> <br> <br>
+                        <button class="account-button secondary" id="logout-button" type="button">Sign out</button>
+                    </div>
+                </section>
+
+                <section class="account-card" aria-labelledby="details-heading">
+                    <h2 id="details-heading">Details</h2>
+                    <dl class="account-details">
+                        <div><dt>PID |</dt><dd id="account-pid"></dd></div>
+                        <div><dt>Created |</dt><dd id="account-created"></dd></div>
+                        <div><dt>Birthday }</dt><dd id="account-birthday"></dd></div>
+                        <div><dt>Gender }</dt><dd id="account-gender"></dd></div>
+                        <div><dt>Country |</dt><dd id="account-country"></dd></div>
+                        <div><dt>Timezone }</dt><dd id="account-timezone"></dd></div>
+                        <div><dt>Email }</dt><dd id="account-email"></dd></div>
+                        <a class="account-button account-link-button" href="/account.html?forgot=1">Reset password</a>
+                    </dl>
+                </section>
+            </div>
+            <div class="account-note-box" id="account-note">} These fields cannot be changed on web, only on console.<br>| These fields cannot be changed after SNID creation.</div>
+
+            <div class="account-note-box" id="account-note">If you want to delete your account, you'll need to do it on console for now.</div>
+            
+            <div class="account-note-box" id="account-note">If you are unable to access your Wii U or 3DS, you can email privacy@samtendo.net from the email linked to your SNID to request its deletion. The subject should be "GDPR Right to Erasure Request", and make sure you include the SNID you want to delete! (otherwise, Sameow might get a little confused.)</div>
+        </section>
+    </main>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/account.js" defer></script>
+</body>
+</html>

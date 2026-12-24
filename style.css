@@ -367,7 +367,7 @@ nav a:hover {
     color: #4abfff;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
     nav {
         flex-wrap: wrap;
         padding: 18px 20px;
@@ -425,19 +425,20 @@ nav a:hover {
         display: flex;
     }
 
-    .nav-menu-links > a:not(.donate) {
+    .nav-menu-links > a:not(.donate):not(.account-nav-button) {
         width: 100%;
         padding: 10px 12px;
         border-radius: 8px;
         text-align: center;
     }
 
-    .nav-menu-links > a:not(.donate):hover,
-    .nav-menu-links > a:not(.donate):focus-visible {
+    .nav-menu-links > a:not(.donate):not(.account-nav-button):hover,
+    .nav-menu-links > a:not(.donate):not(.account-nav-button):focus-visible {
         background: #245c79;
     }
 
-    .nav-menu-links .donate {
+    .nav-menu-links .donate,
+    .nav-menu-links .account-nav-button {
         align-self: center;
     }
 
@@ -461,7 +462,8 @@ nav a:hover {
     }
 }
 
-a.donate {
+a.donate,
+a.account-nav-button {
     display: inline-grid;
     grid-auto-flow: column;
     align-items: center;
@@ -486,8 +488,298 @@ a.donate svg {
 }
 
 a.donate:hover,
-a.donate:focus-visible {
+a.donate:focus-visible,
+a.account-nav-button:hover,
+a.account-nav-button:focus-visible {
     background: #245c79;
     color: #ffffff;
     transform: translateY(-1px);
+}
+
+.account-page {
+    min-height: calc(100vh - 94px);
+    padding: 32px 20px 48px;
+}
+
+.account-panel,
+.account-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    background: #1f4e68;
+}
+
+.account-panel {
+    width: min(100%, 520px);
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.account-panel h1,
+.account-heading h1 {
+    margin-bottom: 12px;
+    font-size: clamp(36px, 6vw, 52px);
+}
+
+.account-panel > p,
+.account-card > p {
+    color: #d3e7f0;
+    line-height: 1.5;
+}
+
+.account-panel > p + p {
+    margin-top: 20px;
+}
+
+.account-panel a,
+.account-card a:not(.account-button) {
+    color: #ffffff;
+}
+
+.account-panel form,
+.account-card form {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.account-panel label,
+.account-card label {
+    font-size: 16px;
+}
+
+.account-panel input,
+.account-card select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    background: #ffffff;
+    color: #132d3b;
+    font: 16px Arial, sans-serif;
+}
+
+.account-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #4abfff;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.account-button:hover,
+.account-button:focus-visible {
+    background: #245c79;
+}
+
+.account-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.account-button.secondary {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: #ffffff;
+}
+
+.account-button.secondary:hover,
+.account-button.secondary:focus-visible {
+    background: #245c79;
+}
+
+.account-notice {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(74, 191, 255, 0.16);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.account-notice.error {
+    background: rgba(255, 105, 105, 0.2);
+}
+
+.account-dashboard {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.account-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.account-eyebrow {
+    margin-bottom: 8px;
+    color: #d3e7f0;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+}
+
+.account-heading h1 {
+    margin-bottom: 0;
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.account-note-box {
+    display: block;
+    width: 100%;
+    min-height: 34px;
+    margin-top: 18px;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: #1f4e68;
+    color: #ffffff;
+    font: inherit;
+    line-height: 1.2;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.account-card {
+    min-width: 0;
+    padding: 24px;
+}
+
+.account-card h2 {
+    margin-bottom: 16px;
+    font-size: 26px;
+}
+
+.account-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+}
+
+.account-identity img {
+    width: 144px;
+    height: 144px;
+    flex: 0 0 auto;
+    padding: 8px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: #ffffff;
+    object-fit: contain;
+}
+
+.account-identity-details {
+    max-width: 100%;
+}
+
+.account-identity .account-name {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.account-identity p {
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.account-identity .account-username {
+    color: #d3e7f0;
+}
+
+.account-identity .account-tier {
+    display: inline-flex;
+    margin-top: 14px;
+    padding: 7px 12px;
+    border-radius: 16px;
+    background: #4abfff;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.account-identity .account-tier.banned {
+    background: #d32f2f;
+}
+
+.account-details {
+    display: grid;
+    gap: 12px;
+}
+
+.account-details > div {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.2fr);
+    gap: 12px;
+}
+
+.account-details dt {
+    color: #d3e7f0;
+}
+
+.account-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.account-details .country-flag {
+    width: auto;
+    height: 1em;
+    vertical-align: middle;
+}
+
+.account-muted {
+    margin-top: 18px;
+    color: #d3e7f0;
+    font-size: 14px;
+}
+
+.account-link-button {
+    margin-top: 18px;
+}
+
+@media (max-width: 680px) {
+    .account-page {
+        padding: 32px 16px 56px;
+    }
+
+    .account-panel,
+    .account-card {
+        padding: 22px;
+    }
+
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-heading {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 420px) {
+    .account-heading {
+        flex-direction: column;
+    }
+
+    .account-details > div {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
 }

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset password | Samtendo Network</title>
+</head>
+<body>
+    <p>Opening the password reset form…</p>
+    <p><a id="reset-link" href="/account.html">Continue to the account page</a></p>
+    <script>
+        const destination = `/account.html${window.location.search}`;
+        document.querySelector("#reset-link").href = destination;
+        window.location.replace(destination);
+    </script>
+</body>
+</html>

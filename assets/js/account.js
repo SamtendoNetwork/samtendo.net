@@ -1,3 +1,4 @@
+
 (() => {
     const API_BASE = "https://api.samtendo.net";
     const SESSION_KEY = "samtendo-act";
@@ -27,7 +28,6 @@
         Object.entries(views).forEach(([viewName, element]) => {
             element.hidden = viewName !== name;
         });
-
     }
 
     function setMessage(id, text, isError) {
@@ -38,7 +38,7 @@
     }
 
     function session() {
-        const stored = sessionStorage.getItem(SESSION_KEY);
+        const stored = localStorage.getItem(SESSION_KEY);
         if (!stored) return null;
 
         try {
@@ -50,7 +50,7 @@
             console.error("Could not read the saved account session.", error);
         }
 
-        sessionStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(SESSION_KEY);
         return null;
     }
 
@@ -58,7 +58,7 @@
         if (typeof tokens.access_token !== "string" || typeof tokens.refresh_token !== "string") {
             throw new Error("The account API returned an incomplete signin response.");
         }
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
             accessToken: tokens.access_token,
             refreshToken: tokens.refresh_token
         }));
@@ -164,7 +164,7 @@
     }
 
     function showLoginForExpiredSession() {
-        sessionStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(SESSION_KEY);
         clearAccount();
         setMessage("login-message", "Your session has expired. Please sign in again.", true);
         showView("login");
@@ -249,7 +249,7 @@
         const formElement = event.currentTarget;
         const form = new FormData(formElement);
         const button = formElement.querySelector("button");
-        if (typeof hcaptcha === "undefined") { //Prevent anything going.. wrong
+        if (typeof hcaptcha === "undefined") {
             setMessage("forgot-message", "CAPTCHA is still loading. Please try again.", true);
             return;
         }
@@ -313,7 +313,7 @@
                     token
                 }
             });
-            sessionStorage.removeItem(SESSION_KEY);
+            localStorage.removeItem(SESSION_KEY);
             formElement.reset();
             window.history.replaceState(null, "", "/account.html");
             setMessage("login-message", "Your password was reset. Sign in with your new password.", false);
@@ -326,10 +326,23 @@
     });
 
     document.querySelector("#logout-button").addEventListener("click", () => {
-        sessionStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(SESSION_KEY);
         clearAccount();
         setMessage("login-message", "", false);
         showView("login");
+    });
+
+    window.addEventListener("storage", (event) => {
+        if (event.key !== SESSION_KEY) return;
+
+        if (event.newValue) {
+            showView("login");
+            loadAccount();
+        } else {
+            clearAccount();
+            setMessage("login-message", "You have been logged out.", false);
+            showView("login");
+        }
     });
 
     const query = new URLSearchParams(window.location.search);

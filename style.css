@@ -496,6 +496,10 @@ a.account-nav-button:focus-visible {
     transform: translateY(-1px);
 }
 
+.pbl {
+    color: #000000;
+}
+
 .account-page {
     min-height: calc(100vh - 94px);
     padding: 32px 20px 48px;
